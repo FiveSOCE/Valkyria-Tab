@@ -1,20 +1,21 @@
-name: MiraTab
+name: ValkyriaTab
+provides: [MiraTab]
 version: 0.1.3
-main: com.mira.tab.MiraTabPlugin
+main: com.valkyria.tab.ValkyriaTabPlugin
 api-version: '1.21'
 authors: [FiveS]
-description: LuckPerms-aware player list formatting for the Mira plugin ecosystem.
+description: LuckPerms-aware player list formatting for Project Valkyria.
 depend: [MiraCore, LuckPerms]
 softdepend: [MiraTags]
 
 commands:
-  miratab:
-    description: MiraTab administration and diagnostics.
+  valkyriatab:
+    description: ValkyriaTab administration and diagnostics.
     usage: /miratab <status|refresh|reload|test|help>
-    aliases: [mtab]
+    aliases: [miratab, mtab]
     permission: miratab.admin
 
 permissions:
   miratab.admin:
-    description: Allows MiraTab administration commands.
+    description: Allows ValkyriaTab administration commands.
     default: op
