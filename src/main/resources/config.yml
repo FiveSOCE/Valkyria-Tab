@@ -9,14 +9,14 @@ display:
 
   # Minecraft centers player-list header/footer lines automatically.
   header:
-    - "&5&l★ MIRA FACTIONS ★"
-    - "&7play.mira.gg"
+    - "&5&l★ VALKYRIA PVP ★"
+    - "&7Project Valkyria"
     - ""
 
   footer:
     - ""
     - "&f%online%&8/&f%max_players% &7Players Online"
-    - "&5mira.gg"
+    - "&5ValkyriaPVP"
 
 sorting:
   enabled: true
