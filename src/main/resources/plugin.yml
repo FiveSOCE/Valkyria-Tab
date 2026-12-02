@@ -19,3 +19,8 @@ permissions:
   miratab.admin:
     description: Allows ValkyriaTab administration commands.
     default: op
+  valkyriatab.admin:
+    description: Project Valkyria permission compatibility alias.
+    default: op
+    children:
+      miratab.admin: true
