@@ -5,7 +5,7 @@ plugins {
     java
 }
 
-group = "com.mira"
+group = "com.valkyria"
 version = "0.1.3"
 
 repositories {
@@ -40,7 +40,7 @@ fun downloadVerified(url: String, target: File, expectedSha256: String) {
 val downloadMiraDependencies by tasks.registering {
     doLast {
         downloadVerified(
-            "https://github.com/FiveSOCE/MIra-core/releases/download/v$miraCoreVersion/MiraCore-$miraCoreVersion.jar",
+            "https://github.com/FiveSOCE/Valkyria-Core/releases/download/v$miraCoreVersion/MiraCore-$miraCoreVersion.jar",
             miraCoreJar,
             miraCoreSha256
         )
@@ -81,5 +81,5 @@ tasks.test {
 }
 
 tasks.jar {
-    archiveFileName.set("MiraTab_1.21.11-26.2.jar")
+    archiveFileName.set("ValkyriaTab_1.21.11-26.3.jar")
 }
