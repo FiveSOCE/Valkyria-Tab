@@ -20,7 +20,7 @@ import org.bukkit.scheduler.BukkitTask;
 import java.util.List;
 import java.util.Locale;
 
-public final class MiraTabPlugin extends JavaPlugin {
+public class MiraTabPlugin extends JavaPlugin {
     private static final List<String> V010_HEADER = List.of(
             "&5&lMira",
             "&7Welcome, &f%player%"
@@ -48,6 +48,7 @@ public final class MiraTabPlugin extends JavaPlugin {
 
     @Override
     public void onEnable() {
+        ValkyriaDataMigration.migrate(this, "MiraTab");
         saveDefaultConfig();
         migrateStockV010Layout();
 
@@ -56,12 +57,12 @@ public final class MiraTabPlugin extends JavaPlugin {
         display = new TabDisplayService(this, luckPerms, resolveTagProvider());
         api = new MiraTabApiImpl(display);
 
-        core.modules().register(this, "MiraTab");
+        core.modules().register(this, "ValkyriaTab");
         core.services().register(MiraTabApi.class, api);
 
         getServer().getPluginManager().registerEvents(new PlayerListener(this, display), this);
 
-        PluginCommand command = getCommand("miratab");
+        PluginCommand command = getCommand("valkyriatab");
         if (command == null) {
             core.modules().setHealth(this, ModuleHealth.UNHEALTHY, "MiraTab command missing from plugin.yml");
             throw new IllegalStateException("MiraTab command missing from plugin.yml");
@@ -76,7 +77,7 @@ public final class MiraTabPlugin extends JavaPlugin {
 
         core.modules().setHealth(this, ModuleHealth.HEALTHY,
                 "Player list formatting, LuckPerms sorting and header/footer refresh ready");
-        getLogger().info("MiraTab v" + getPluginMeta().getVersion() + " enabled. Tag source: "
+        getLogger().info("ValkyriaTab v" + getPluginMeta().getVersion() + " enabled. Tag source: "
                 + display.tagProviderName() + ".");
     }
 
